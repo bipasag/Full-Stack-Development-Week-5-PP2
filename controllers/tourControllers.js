@@ -11,7 +11,7 @@ const createtour = (req, res) => {
   const newtour = tour.addOne({ ...req.body }); // Spread the req.body object
 
   if (newtour) {
-    res.json(newtour);
+    res.status(201).json(newTour); // 201 Created
   } else {
     // Handle error (e.g., failed to create tour)
     res.status(500).json({ message: "Failed to create tour" });
@@ -48,7 +48,7 @@ const deletetour = (req, res) => {
   const isDeleted = tour.deleteOneById(tourId);
 
   if (isDeleted) {
-    res.json({ message: "tour deleted successfully" });
+    res.status(204).send(); // 204 No Content
   } else {
     // Handle deletion failure (e.g., tour not found)
     res.status(404).json({ message: "tour not found" });
