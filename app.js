@@ -1,30 +1,21 @@
 // Import dependencies
 const express = require("express");
 const app = express();
+const morgan = require('morgan');
 
-// Import routers and handlers
+
+// Import routers
 const userRouter = require("./routes/userRouter");
-const {
-  getAllTours,
-  getTourById,
-  createTour,
-  updateTour,
-  deleteTour,
-} = require("./tourHandlers.js");
+const tourRouter = require("./routes/tourRouter"); // <-- new router
 
 // Middleware to parse JSON
 app.use(express.json());
+app.use(morgan('tiny'));
 
 // ROUTES
-// User routes
-app.use("/users", userRouter);
-
-// Tour routes
-app.get("/tours", getAllTours);
-app.post("/tours", createTour);
-app.get("/tours/:tourId", getTourById);
-app.put("/tours/:tourId", updateTour);
-app.delete("/tours/:tourId", deleteTour);
+// Mount routers under /api
+app.use("/api/users", userRouter);
+app.use("/api/tours", tourRouter);
 
 // Start the server
 const port = 4000;

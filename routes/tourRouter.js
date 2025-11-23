@@ -1,26 +1,27 @@
-const express = require('express');
+const express = require("express");
 const router = express.Router();
+
 const {
   getAllTours,
   getTourById,
   createTour,
   updateTour,
   deleteTour,
-} = require('../controllers/tourControllers');
+} = require("../tourHandlers.js");
 
-// GET /Tours
-router.get('/', getAllTours);
+// GET /api/tours
+router.get("/", getAllTours);
 
-// POST /Tours
-router.post('/', createTour);
+// POST /api/tours
+router.post("/", createTour);
 
-// GET /Tours/:TourId
-router.get('/:TourId', getTourById);
+// GET /api/tours/:tourId
+router.get("/:tourId", getTourById);
 
-// PUT /Tours/:TourId
-router.put('/:TourId', updateTour);
+// PUT /api/tours/:tourId
+router.put("/:tourId", updateTour);
 
-// DELETE /Tours/:TourId
-router.delete('/:TourId', deleteTour);
+// DELETE /api/tours/:tourId
+router.delete("/:tourId", deleteTour);
 
 module.exports = router;
